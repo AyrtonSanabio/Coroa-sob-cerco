@@ -292,6 +292,16 @@ func _draw() -> void:
 		var stats := current_stats()
 		draw_circle(Vector2.ZERO, float(stats.range), Color(0.86, 0.72, 0.35, 0.07))
 		draw_arc(Vector2.ZERO, float(stats.range), 0.0, TAU, 80, Color(0.86, 0.72, 0.35, 0.46), 2.0)
+	if _uses_3d_visuals():
+		draw_circle(Vector2(3, 8), 24.0, Color(0.03, 0.025, 0.02, 0.38))
+		draw_arc(Vector2.ZERO, 27.0, 0.0, TAU, 32, Color(definition.color, 0.78), 2.5)
+		for index in level:
+			draw_circle(Vector2(-9.0 + index * 6.0, 30.0), 2.0, Color("#e0b750"))
+		if level >= 5:
+			draw_arc(Vector2.ZERO, 31.0, 0.0, TAU, 32, Color("#f2d77d"), 2.0)
+		if temporary_remaining >= 0.0:
+			draw_arc(Vector2.ZERO, 34.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(temporary_remaining / 14.0, 0.0, 1.0), 32, Color("#f0c766"), 3.0)
+		return
 	draw_circle(Vector2(3, 7), 27.0, Color(0.05, 0.04, 0.03, 0.32))
 	draw_circle(Vector2.ZERO, 25.0, Color("#3e3830"))
 	draw_circle(Vector2.ZERO, 21.0, Color("#8c8069"))
@@ -360,3 +370,7 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, 31.0, 0.0, TAU, 32, Color("#f2d77d"), 2.0)
 	if temporary_remaining >= 0.0:
 		draw_arc(Vector2.ZERO, 34.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(temporary_remaining / 14.0, 0.0, 1.0), 32, Color("#f0c766"), 3.0)
+
+
+func _uses_3d_visuals() -> bool:
+	return is_instance_valid(game) and is_instance_valid(game.presentation) and bool(game.presentation.has_3d_visuals())

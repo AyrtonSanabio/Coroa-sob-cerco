@@ -1,0 +1,25 @@
+LABORATORIO ARCANO - AUDIO
+
+Kenney: https://kenney.nl/assets/impact-sounds - CC0
+Kenney: https://kenney.nl/assets/rpg-audio - CC0
+Kenney: https://kenney.nl/assets/sci-fi-sounds - CC0
+rubberduck: https://opengameart.org/content/80-cc0-rpg-sfx - CC0
+rubberduck: https://opengameart.org/content/40-cc0-water-splash-slime-sfx - CC0
+LEGIT Audio: https://opengameart.org/content/fire-staff-sound-effects - CC0
+rubberduck: https://opengameart.org/content/80-cc0-creature-sfx - CC0
+Little Robot Sound Factory: https://opengameart.org/content/electric-sound-effects-library - CC BY 3.0
+
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+Electric Sound Effects Library by Little Robot Sound Factory, www.littlerobotsoundfactory.com, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Adaptations: Unity import, mono conversion/compression, volume, pitch, selection and spatial placement. No endorsement implied.
+
+
+Magic SFX Sample - ViRiX Dreamcore (David Mckee), www.soundcloud.com/virix
+https://opengameart.org/content/magic-sfx-sample
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+Some of the sounds in this project were created by ViRiX Dreamcore (David Mckee) www.soundcloud.com/virix
+Modified: layering, pitch variants, EQ, fades and loudness. 24 designed variations.
+
+Thunder sequence: Jerimee, https://opengameart.org/content/thunder, CC BY 3.0. Original instrument by Rene Nyffenegger (referenced by author). Edited: isolated strikes, EQ, fades, normalization, variants and mixing.
+Boom Pack 1: dklon, https://opengameart.org/content/boom-pack-1, CC BY 3.0. Edited: EQ, fades, normalization and layered nova.
+License: https://creativecommons.org/licenses/by/3.0/

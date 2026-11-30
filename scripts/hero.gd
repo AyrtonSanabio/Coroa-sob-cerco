@@ -307,6 +307,14 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO, 18.0, Color(0.75, 0.74, 0.7, 0.18))
 		draw_arc(Vector2.ZERO, 22.0, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - respawn_remaining / 8.0), 28, Color("#e0b750"), 3.0)
 		return
+	if _uses_3d_visuals():
+		draw_circle(Vector2(3, 10), 19.0, Color(0.03, 0.03, 0.025, 0.36))
+		if not moving:
+			draw_arc(Vector2.ZERO, 24.0, 0.0, TAU, 28, Color(0.38, 0.68, 0.87, 0.62), 2.0)
+		var model_bar_position := Vector2(-24, -35)
+		draw_rect(Rect2(model_bar_position, Vector2(48, 5)), Color("#241d1d"), true)
+		draw_rect(Rect2(model_bar_position, Vector2(48.0 * clampf(hp / max_hp, 0.0, 1.0), 5)), Color("#62a06c"), true)
+		return
 	var bob := sin(visual_time * 8.0) * (1.5 if moving else 0.5)
 	draw_set_transform(Vector2(0, bob))
 	draw_circle(Vector2(3, 9), 20.0, Color(0.03, 0.03, 0.025, 0.35))
@@ -332,3 +340,7 @@ func _draw() -> void:
 	var bar_position := Vector2(-24, -35)
 	draw_rect(Rect2(bar_position, Vector2(48, 5)), Color("#241d1d"), true)
 	draw_rect(Rect2(bar_position, Vector2(48.0 * clampf(hp / max_hp, 0.0, 1.0), 5)), Color("#62a06c"), true)
+
+
+func _uses_3d_visuals() -> bool:
+	return is_instance_valid(game) and is_instance_valid(game.presentation) and bool(game.presentation.has_3d_visuals())

@@ -1,0 +1,21 @@
+LABORATORIO ARCANO - VFX / creditos de assets
+
+KENNEY (www.kenney.nl) - CC0 1.0
+Particle Pack: https://kenney.nl/assets/particle-pack
+Smoke Particles: https://kenney.nl/assets/smoke-particles
+Light Masks: https://kenney.nl/assets/light-masks
+Splat Pack: https://kenney.nl/assets/splat-pack
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Original license files and ZIP archives preserved in ArtSource/VFX in the development project.
+
+CODEMANU - Free VFX Asset Pack
+Author: CodeManu
+Source: https://codemanu.itch.io/vfx-free-pack
+License link: https://creativecommons.org/licenses/by/4.0/
+The author's description dedicates the pack to public domain, while the itch.io metadata lists CC BY 4.0. We conservatively provide attribution under CC BY 4.0.
+Adaptations: selection of 30 fps sprite sheets; import/compression in Unity; animation metadata; custom transparent shader; scaling, coloring, timing and integration with spells. No endorsement implied.
+
+Integration code, shaders, particle settings and spell VFX composition created locally for this prototype. No paid generation or paid assets used in this update.
+
+Unity Technologies Graphics VFX Graph sample textures (flame, wispy smoke, Perlin/ridged): CC0 1.0.
+https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.visualeffectgraph/Documentation~/sample-content.md

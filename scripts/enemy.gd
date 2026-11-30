@@ -236,6 +236,9 @@ func _try_ranged_attack() -> void:
 func _draw() -> void:
 	if data.is_empty():
 		return
+	if _uses_3d_visuals():
+		_draw_3d_indicators()
+		return
 	var bob := sin(visual_time * 6.0 + global_position.x * 0.01) * 1.5
 	draw_set_transform(Vector2(0.0, bob))
 	draw_circle(Vector2(2.0, 7.0), collision_radius + 2.0, Color(0.04, 0.04, 0.03, 0.35))
@@ -304,3 +307,36 @@ func _draw() -> void:
 		draw_rect(Rect2(resolve_position, Vector2(bar_width, 3.0)), Color("#231f2a"), true)
 		var resolve_color := Color("#f0c56a") if resolve_immunity_remaining <= 0.0 else Color("#eee3c1")
 		draw_rect(Rect2(resolve_position, Vector2(bar_width * resolve / 100.0, 3.0)), resolve_color, true)
+
+
+func _uses_3d_visuals() -> bool:
+	return is_instance_valid(game) and is_instance_valid(game.presentation) and bool(game.presentation.has_3d_visuals())
+
+
+func _draw_3d_indicators() -> void:
+	draw_circle(Vector2(2.0, 8.0), collision_radius + 2.0, Color(0.04, 0.04, 0.03, 0.38))
+	draw_arc(Vector2.ZERO, collision_radius + 2.5, 0.0, TAU, 24, Color(data.color, 0.72), 2.0)
+	if bool(data.get("boss", false)):
+		draw_arc(Vector2.ZERO, collision_radius + 7.0, 0.0, TAU, 32, Color("#e0b750"), 3.0)
+	if flying:
+		draw_arc(Vector2.ZERO, collision_radius + 10.0, -2.7, -0.45, 14, Color(data.color, 0.7), 2.0)
+		draw_arc(Vector2.ZERO, collision_radius + 10.0, 0.45, 2.7, 14, Color(data.color, 0.7), 2.0)
+	if stun_remaining > 0.0:
+		draw_arc(Vector2.ZERO, collision_radius + 7.0, 0.0, TAU, 18, Color("#8fd9e8"), 3.0)
+	if burn_remaining > 0.0:
+		draw_circle(Vector2(0, -collision_radius - 5), 4.0 + sin(visual_time * 11.0), Color("#ef7c36"))
+	if slow_remaining > 0.0:
+		draw_arc(Vector2.ZERO, collision_radius + 5.0, 0.0, TAU, 20, Color("#83c6d8"), 2.0)
+	if vulnerability_remaining > 0.0:
+		draw_colored_polygon(PackedVector2Array([Vector2(0, -collision_radius - 9), Vector2(5, -collision_radius - 2), Vector2(0, -collision_radius + 1), Vector2(-5, -collision_radius - 2)]), Color("#d86f9d"))
+	if conductive_stacks > 0:
+		draw_arc(Vector2.ZERO, collision_radius + 9.0, -1.8, 1.4, 12, Color("#9ee7f4"), 2.0)
+	if bounty_marked:
+		draw_colored_polygon(PackedVector2Array([Vector2(0, -collision_radius - 20), Vector2(7, -collision_radius - 11), Vector2(0, -collision_radius - 7), Vector2(-7, -collision_radius - 11)]), Color("#f1c451"))
+	var bar_width := collision_radius * 2.2
+	var bar_position := Vector2(-bar_width * 0.5, -collision_radius - 11.0)
+	draw_rect(Rect2(bar_position, Vector2(bar_width, 4.0)), Color("#281d1d"), true)
+	draw_rect(Rect2(bar_position, Vector2(bar_width * clampf(hp / max_hp, 0.0, 1.0), 4.0)), Color("#cf4f4f"), true)
+	if max_shield_hp > 0.0 and shield_hp > 0.0:
+		draw_rect(Rect2(bar_position + Vector2(0, -5), Vector2(bar_width, 3.0)), Color("#1f2f3c"), true)
+		draw_rect(Rect2(bar_position + Vector2(0, -5), Vector2(bar_width * shield_hp / max_shield_hp, 3.0)), Color("#79a9c9"), true)

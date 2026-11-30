@@ -1,0 +1,5 @@
+Selected PBR props from the local Poly Haven library. CC0 1.0.
+https://polyhaven.com/license
+See quality-model-sources.json for individual sources.
+Animated skeleton: Quaternius Pirate Kit, CC0; original authored animations retained.
+https://quaternius.com/

@@ -1,0 +1,28 @@
+Laboratório Arcano — licenças e créditos de terceiros
+======================================================
+
+Esta pasta acompanha o executável. Ela reúne os textos de licença e os créditos exigidos pelos materiais de
+terceiros usados no jogo. Código, shaders, malhas procedurais, músicas e sons sintetizados pelo projeto
+(ArtSource/Audio/Sintetizado) são próprios do projeto.
+
+Fontes
+  Fonte-Cinzel-OFL-1.1.txt        Cinzel — SIL Open Font License 1.1
+  Fonte-NunitoSans-OFL-1.1.txt    Nunito Sans — SIL Open Font License 1.1
+
+Reconhecimento de voz
+  Vosk-Apache-2.0.txt             Vosk e o modelo vosk-model-small-en-us-0.15 — Apache License 2.0
+
+Áudio, efeitos visuais e arte (créditos e licença de cada item)
+  Creditos-Audio.txt              inclui itens CC BY 3.0 (crédito obrigatório) e CC0
+  Creditos-VFX.txt                inclui itens CC BY 4.0 (crédito obrigatório) e CC0
+  Creditos-Arte.txt               modelos de qualidade (CC0)
+  Audio-*-LICENSE.txt, VFX-*-LICENSE.txt   pacotes Kenney — CC0 1.0
+  Quaternius-CC0.txt              modelos Quaternius — CC0 1.0
+
+Textos completos das licenças Creative Commons:
+  CC BY 3.0  https://creativecommons.org/licenses/by/3.0/legalcode
+  CC BY 4.0  https://creativecommons.org/licenses/by/4.0/legalcode
+  CC0 1.0    https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+PENDENTE antes de publicar (docs/LICENCAS_PUBLICACAO.md): 7 pacotes de modelos sem arquivo de licença e os
+modelos Meshy (inclui o Titã da Provação) — confirmar a licença ou substituir.

@@ -39,7 +39,9 @@ A:\Tools\Godot\godot.cmd --path A:\Projetos\tower-defense-lite
 - Qualquer inimigo que toque o rei encerra a tentativa.
 - Checkpoints nas ondas 6, 11 e 16 com tres pacotes de aproximadamente 90% do poder esperado.
 - Seis niveis de ameaca, Renome multiplicado, save local e desbloqueios persistentes de `2x` e `4x`.
-- Trilha medieval e 21 efeitos procedurais para interface, ondas, construcoes, torres, habilidades, perigo, vitoria e derrota.
+- Nove modelos 3D aprovados sobre a base 2D para herois, inimigos, torres e elementos do cenario.
+- Texturas de floresta, pedra e madeira, sete familias de VFX e particulas ambientais.
+- Trilha adaptativa, ambiente e 21 eventos sonoros mapeados para 15 arquivos aprovados do Laboratorio Arcano.
 
 O desenho completo e os proximos marcos estao em `docs/DESIGN.md` e `docs/ROADMAP.md`.
 
@@ -50,8 +52,9 @@ A:\Tools\Godot\godot.cmd --headless --path A:\Projetos\tower-defense-lite --impo
 A:\Tools\Godot\godot.cmd --headless --path A:\Projetos\tower-defense-lite --script res://tests/test_runner.gd
 A:\Tools\Godot\godot.cmd --headless --path A:\Projetos\tower-defense-lite --script res://tests/full_run.gd
 A:\Tools\Godot\godot.cmd --headless --path A:\Projetos\tower-defense-lite --script res://tests/wave2_regression.gd
+A:\Tools\Godot\godot.cmd --headless --audio-driver Dummy --path A:\Projetos\tower-defense-lite --script res://tests/arcano_assets.gd
 A:\Tools\Godot\godot.cmd --headless --audio-driver Dummy --path A:\Projetos\tower-defense-lite -- --audio-smoke
 A:\Tools\Godot\godot.cmd --headless --audio-driver Dummy --path A:\Projetos\tower-defense-lite -- --startup-smoke
 ```
 
-`test_runner.gd` verifica audio, regras, cartas, economia, oito torres, classes, checkpoints, ameacas e infinito. `full_run.gd` joga as 20 ondas com uma estrategia automatizada de compras. `wave2_regression.gd` exercita 40 aberturas e escolhas pela interface e tambem valida a recuperacao de combate preso. `--audio-smoke` instancia os canais, a musica e uma sequencia representativa de efeitos. `--startup-smoke` mantem o menu ativo por 120 quadros e testa o encerramento limpo do mixer.
+`test_runner.gd` verifica audio, regras, cartas, economia, oito torres, classes, checkpoints, ameacas e infinito. `full_run.gd` joga as 20 ondas com uma estrategia automatizada de compras. `wave2_regression.gd` exercita 40 aberturas e escolhas pela interface e tambem valida a recuperacao de combate preso. `arcano_assets.gd` confirma os modelos, audios, texturas e VFX aprovados. `--audio-smoke` instancia os canais, a musica e uma sequencia representativa de efeitos. `--startup-smoke` mantem o menu ativo por 120 quadros e testa o encerramento limpo do mixer.

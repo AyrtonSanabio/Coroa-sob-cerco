@@ -2,8 +2,10 @@ extends Node
 
 const SAMPLE_RATE := 22050
 const PLAYER_COUNT := 20
+const AUDIO_ROOT := "res://assets/audio/"
 
 var sounds: Dictionary = {}
+var approved_streams: Dictionary = {}
 var aliases := {
 	"reroll": "ui", "risk": "ui", "lock": "ui", "auction": "coins",
 	"hero_charge": "arrow", "hero_trap": "build", "hero_overclock": "storm",
@@ -23,19 +25,22 @@ var minimum_intervals := {
 }
 var players: Array[AudioStreamPlayer] = []
 var music_player: AudioStreamPlayer
+var ambience_player: AudioStreamPlayer
 var last_played_ms: Dictionary = {}
 var next_player := 0
 var muted := false
 var mode := "menu"
 var last_event := ""
 var rng := RandomNumberGenerator.new()
+var combat_music_remaining := 0.0
+var current_music := ""
 
 func setup(initially_muted: bool = false) -> void:
 	if not players.is_empty():
 		set_muted(initially_muted)
 		return
 	rng.seed = 20260810
-	_build_sounds()
+	_load_approved_sounds()
 	for _index in PLAYER_COUNT:
 		var player := AudioStreamPlayer.new()
 		player.bus = "Master"
@@ -43,15 +48,24 @@ func setup(initially_muted: bool = false) -> void:
 		players.append(player)
 	music_player = AudioStreamPlayer.new()
 	music_player.bus = "Master"
-	music_player.stream = _build_music_loop()
 	music_player.volume_db = -18.0
 	add_child(music_player)
+	ambience_player = AudioStreamPlayer.new()
+	ambience_player.bus = "Master"
+	ambience_player.volume_db = -23.0
+	ambience_player.stream = _looping_stream(approved_streams.get("ambience"))
+	add_child(ambience_player)
+	_set_music("exploration")
 	set_muted(initially_muted)
 	if not muted:
 		music_player.play()
+		if ambience_player.stream != null: ambience_player.play()
+	set_process(true)
 
 func set_mode(new_mode: String) -> void:
 	mode = new_mode
+	combat_music_remaining = 0.0
+	_set_music("exploration")
 	if is_instance_valid(music_player) and not muted:
 		music_player.volume_db = -18.0 if mode == "menu" else -19.0
 
@@ -61,11 +75,13 @@ func set_muted(value: bool) -> void:
 		return
 	if muted:
 		music_player.stop()
+		if is_instance_valid(ambience_player): ambience_player.stop()
 		for player in players:
 			player.stop()
 	elif not music_player.playing:
 		music_player.volume_db = -18.0 if mode == "menu" else -19.0
 		music_player.play()
+		if is_instance_valid(ambience_player) and ambience_player.stream != null: ambience_player.play()
 
 func toggle_mute() -> bool:
 	set_muted(not muted)
@@ -76,11 +92,15 @@ func shutdown() -> void:
 	if is_instance_valid(music_player):
 		music_player.stop()
 		music_player.stream = null
+	if is_instance_valid(ambience_player):
+		ambience_player.stop()
+		ambience_player.stream = null
 	for player in players:
 		if is_instance_valid(player):
 			player.stop()
 			player.stream = null
 	sounds.clear()
+	approved_streams.clear()
 	last_played_ms.clear()
 
 func _exit_tree() -> void:
@@ -103,6 +123,86 @@ func play(event_name: String, intensity: float = 1.0) -> void:
 	player.volume_db = float(volumes.get(sound_name, -12.0)) + linear_to_db(clampf(intensity, 0.35, 1.4))
 	player.pitch_scale = rng.randf_range(0.96, 1.04)
 	player.play()
+	if mode == "game" and sound_name in ["arrow", "bomb", "storm", "solar", "soul", "frost", "dragon", "quake", "meteor", "danger"]:
+		combat_music_remaining = 6.0
+		_set_music("combat")
+
+
+func _process(delta: float) -> void:
+	if mode != "game" or combat_music_remaining <= 0.0:
+		return
+	combat_music_remaining = maxf(0.0, combat_music_remaining - delta)
+	if combat_music_remaining <= 0.0:
+		_set_music("exploration")
+
+
+func _load_approved_sounds() -> void:
+	var files := {
+		"ambience": "amb_campo_base_01.wav",
+		"exploration": "mus_exploracao_01.ogg",
+		"combat": "mus_combate_01.ogg",
+		"victory_stream": "mus_vinheta_vitoria_01.wav",
+		"defeat_stream": "mus_vinheta_derrota_01.wav",
+		"ui_move": "ui_mover_01.wav",
+		"ui_confirm": "ui_confirmar_01.wav",
+		"ui_cancel": "ui_cancelar_01.wav",
+		"ui_open": "ui_abrir_01.wav",
+		"objective": "ui_objetivo_01.wav",
+		"wood": "mun_impacto_madeira_01.wav",
+		"stone": "mun_impacto_pedra_01.wav",
+		"metal": "mun_impacto_metal_01.wav",
+		"arcane": "mag_arcano_impacto_02.wav",
+		"explosion": "exp_explosao_01.wav",
+	}
+	for key in files:
+		var stream := load(AUDIO_ROOT + str(files[key]))
+		if stream != null:
+			approved_streams[key] = stream
+	sounds = {
+		"ui": approved_streams.get("ui_move"),
+		"build": approved_streams.get("wood"),
+		"upgrade": approved_streams.get("arcane"),
+		"coins": approved_streams.get("ui_confirm"),
+		"wave": approved_streams.get("ui_open"),
+		"clear": approved_streams.get("objective"),
+		"defeat": approved_streams.get("defeat_stream"),
+		"victory": approved_streams.get("victory_stream"),
+		"card": approved_streams.get("ui_confirm"),
+		"relic": approved_streams.get("objective"),
+		"danger": approved_streams.get("explosion"),
+		"revive": approved_streams.get("arcane"),
+		"arrow": approved_streams.get("wood"),
+		"bomb": approved_streams.get("explosion"),
+		"storm": approved_streams.get("arcane"),
+		"solar": approved_streams.get("arcane"),
+		"soul": approved_streams.get("arcane"),
+		"frost": approved_streams.get("stone"),
+		"dragon": approved_streams.get("explosion"),
+		"quake": approved_streams.get("stone"),
+		"meteor": approved_streams.get("explosion"),
+	}
+
+
+func _set_music(key: String) -> void:
+	if current_music == key or not approved_streams.has(key) or not is_instance_valid(music_player):
+		return
+	current_music = key
+	var was_playing := music_player.playing
+	music_player.stop()
+	music_player.stream = _looping_stream(approved_streams[key])
+	if was_playing and not muted:
+		music_player.play()
+
+
+func _looping_stream(source: AudioStream) -> AudioStream:
+	if source == null:
+		return null
+	var stream := source.duplicate() as AudioStream
+	if stream is AudioStreamWAV:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	elif stream is AudioStreamOggVorbis:
+		stream.loop = true
+	return stream
 
 func _available_player() -> AudioStreamPlayer:
 	for player in players:

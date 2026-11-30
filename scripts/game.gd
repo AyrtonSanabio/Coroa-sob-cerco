@@ -12,6 +12,7 @@ const ProjectileScript = preload("res://scripts/projectile.gd")
 const EffectScript = preload("res://scripts/effect.gd")
 const WorldArtScript = preload("res://scripts/world_art.gd")
 const HudScript = preload("res://scripts/game_hud.gd")
+const AssetPresentationScript = preload("res://scripts/asset_presentation.gd")
 const CAMPAIGN_WAVES := 20
 
 var profile: Dictionary = {}
@@ -29,6 +30,7 @@ var projectiles: Array[Node] = []
 var effects: Array[Node] = []
 
 var world_art: Node2D
+var presentation: Node2D
 var hero: Node2D
 var hud: CanvasLayer
 var audio: Node
@@ -173,6 +175,10 @@ func _ready() -> void:
 		faction_labels.append(str(Rules.FACTIONS[faction_id].name))
 		faction_colors.append(Rules.FACTIONS[faction_id].color)
 	world_art.setup(routes, slots, faction_labels, faction_colors)
+	presentation = AssetPresentationScript.new()
+	presentation.name = "Acervo aprovado do Laboratorio Arcano"
+	add_child(presentation)
+	presentation.setup(self)
 	hero = HeroScript.new()
 	add_child(hero)
 	hero.setup(self, hero_spawn_position, hero_class)
@@ -204,6 +210,8 @@ func _process(delta: float) -> void:
 			hero.step(delta)
 		_step_effects(delta)
 	world_art.step(delta, danger)
+	if is_instance_valid(presentation):
+		presentation.sync_visuals(hero, towers, enemies, effects, _selected_tower())
 	_update_hud()
 
 func _unhandled_input(event: InputEvent) -> void:

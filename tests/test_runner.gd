@@ -37,14 +37,15 @@ func _test_audio_system() -> void:
 	var manager := AudioManagerScript.new()
 	root.add_child(manager)
 	manager.setup(false)
-	_check(manager.sounds.size() >= 21, "Audio deve gerar ao menos 21 efeitos")
+	_check(manager.sounds.size() >= 21, "Audio deve mapear ao menos 21 eventos")
+	_check(manager.approved_streams.size() == 15, "Todos os 15 audios aprovados devem carregar")
 	_check(manager.players.size() == 20, "Audio deve possuir um pool de 20 canais")
-	_check(manager.music_player.stream != null, "Musica procedural deve existir")
+	_check(manager.music_player.stream != null, "Musica aprovada deve existir")
 	_check(manager.music_player.playing, "Musica deve iniciar em reproducao")
 	for event_name in ["ui", "build", "upgrade", "coins", "wave", "clear", "defeat", "victory", "card", "relic", "danger", "revive", "arrow", "bomb", "storm", "solar", "soul", "frost", "dragon", "quake", "meteor"]:
 		_check(manager.sounds.has(event_name), "Efeito de audio ausente: %s" % event_name)
 	var arrow: AudioStreamWAV = manager.sounds.arrow
-	_check(arrow.data.size() > 1000, "Efeito de flecha deve conter PCM gerado")
+	_check(arrow.data.size() > 1000, "Efeito de flecha aprovado deve conter audio")
 	manager.play("arrow")
 	_check(manager.last_event == "arrow", "Gerenciador deve registrar efeito reproduzido")
 	_check(manager.players.any(func(player: AudioStreamPlayer) -> bool: return player.playing), "Efeito deve ocupar um canal de reproducao")

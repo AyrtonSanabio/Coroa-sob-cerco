@@ -1,15 +1,24 @@
 extends Node2D
 
+const FOREST_TEXTURE := preload("res://assets/textures/surfaces/forest_floor.jpg")
+const CASTLE_TEXTURE := preload("res://assets/textures/surfaces/castle_brick_01.jpg")
+
 var time := 0.0
+
+
+func _ready() -> void:
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 
 func _process(delta: float) -> void:
 	time += delta
 	queue_redraw()
 
 func _draw() -> void:
+	draw_texture_rect(FOREST_TEXTURE, Rect2(0, 0, 1280, 720), true, Color(0.24, 0.32, 0.25, 0.55))
 	for y in range(0, 720, 12):
 		var factor := float(y) / 720.0
 		var color := Color("#111c18").lerp(Color("#2c211e"), factor)
+		color.a = 0.86
 		draw_rect(Rect2(0, y, 1280, 13), color, true)
 	var moon := Vector2(1045, 125)
 	draw_circle(moon, 78.0, Color(0.88, 0.78, 0.55, 0.08))
@@ -29,7 +38,8 @@ func _draw() -> void:
 func _draw_castle_silhouette() -> void:
 	var base_y := 580.0
 	var stone := Color("#151714")
-	draw_rect(Rect2(845, 330, 330, 250), stone, true)
+	draw_texture_rect(CASTLE_TEXTURE, Rect2(845, 330, 330, 250), true, Color(0.18, 0.17, 0.15, 0.88))
+	draw_rect(Rect2(845, 330, 330, 250), Color(stone, 0.62), true)
 	for x in [850.0, 950.0, 1070.0]:
 		draw_rect(Rect2(x, 260, 80, 320), stone, true)
 		for crenel in range(4):
@@ -39,4 +49,3 @@ func _draw_castle_silhouette() -> void:
 	draw_circle(Vector2(1021, 435), 31.0, Color("#090b09"))
 	for window in [Vector2(880, 310), Vector2(980, 285), Vector2(1100, 310), Vector2(910, 410), Vector2(1130, 410)]:
 		draw_rect(Rect2(window - Vector2(5, 13), Vector2(10, 26)), Color(0.88, 0.54, 0.22, 0.32 + sin(time * 2.0 + window.x) * 0.08), true)
-

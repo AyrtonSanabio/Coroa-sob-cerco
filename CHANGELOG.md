@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-30 - Acervo audiovisual aprovado do Laboratorio Arcano
+
+- Integrados nove modelos 3D previamente aprovados, usados em herois, inimigos, torres, castelo e aderecos do mapa.
+- Mantida a jogabilidade 2D; a camada 3D e ortografica, transparente e nao intercepta cliques.
+- Solo, patio do castelo, trono e menu receberam texturas do acervo aprovado.
+- Sete texturas VFX passaram a reforcar impactos, explosoes, gelo, maldicao, habilidades e particulas ambientais.
+- Os 21 eventos sonoros agora usam 15 arquivos aprovados, com ambiente e musica adaptativa de exploracao/combate.
+- Adicionado `tests/arcano_assets.gd`; suite com 1.071 checks, campanha completa e 40 cenarios de onda 2 permanecem aprovados.
+- Capturas reais salvas em `evidencias/coroa_menu_arcano.png` e `evidencias/coroa_sob_cerco_arcano.png`.
+
 ## 2026-08-10 - Audio procedural
 
 - Adicionada trilha medieval procedural em loop, preservada na transicao entre menu e partida.

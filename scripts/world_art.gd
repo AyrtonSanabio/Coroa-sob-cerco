@@ -1,5 +1,9 @@
 extends Node2D
 
+const FOREST_TEXTURE := preload("res://assets/textures/surfaces/forest_floor.jpg")
+const STONE_TEXTURE := preload("res://assets/textures/surfaces/stone_wall_02.jpg")
+const WOOD_TEXTURE := preload("res://assets/textures/surfaces/wood_floor.jpg")
+
 var routes: Array[PackedVector2Array] = []
 var slots: Array[Dictionary] = []
 var active_routes := 1
@@ -9,6 +13,10 @@ var danger_pulse := 0.0
 var visual_time := 0.0
 var route_labels: Array[String] = []
 var route_colors: Array[Color] = []
+
+
+func _ready() -> void:
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 
 func setup(route_data: Array[PackedVector2Array], slot_data: Array[Dictionary], labels: Array[String] = [], colors: Array[Color] = []) -> void:
 	routes = route_data
@@ -36,16 +44,17 @@ func _draw() -> void:
 	_draw_border()
 
 func _draw_ground() -> void:
-	draw_rect(Rect2(0, 0, 1280, 720), Color("#17241e"), true)
+	draw_texture_rect(FOREST_TEXTURE, Rect2(0, 0, 1280, 720), true, Color(0.34, 0.47, 0.36, 0.72))
+	draw_rect(Rect2(0, 0, 1280, 720), Color(0.035, 0.09, 0.06, 0.68), true)
 	for x in range(25, 1280, 58):
 		for y in range(28, 720, 58):
 			var offset: float = sin(float(x * 13 + y * 7)) * 8.0
-			var color: Color = Color("#22342a") if int((x + y) / 58.0) % 2 == 0 else Color("#1d3026")
+			var color: Color = Color(0.13, 0.24, 0.17, 0.42) if int((x + y) / 58.0) % 2 == 0 else Color(0.10, 0.20, 0.14, 0.36)
 			draw_circle(Vector2(x + offset, y - offset * 0.4), 13.0 + fmod(absf(offset), 7.0), color)
 	var grove_points: Array[Vector2] = [Vector2(120, 110), Vector2(1080, 120), Vector2(130, 590), Vector2(1110, 600), Vector2(325, 90), Vector2(930, 650)]
 	for point: Vector2 in grove_points:
-		draw_circle(point, 48.0, Color("#20372a"))
-		draw_circle(point + Vector2(8, -6), 31.0, Color("#294333"))
+		draw_circle(point, 48.0, Color(0.12, 0.24, 0.16, 0.68))
+		draw_circle(point + Vector2(8, -6), 31.0, Color(0.16, 0.31, 0.21, 0.72))
 		for angle in range(0, 360, 60):
 			var twig: Vector2 = point + Vector2.from_angle(deg_to_rad(angle)) * 45.0
 			draw_line(point, twig, Color("#15251c"), 5.0)
@@ -109,12 +118,14 @@ func _draw_castle_and_king() -> void:
 		draw_circle(center, danger_radius, Color(0.72, 0.12, 0.11, 0.1 * danger_pulse))
 		draw_arc(center, danger_radius, 0.0, TAU, 64, Color(0.92, 0.24, 0.19, 0.72 * danger_pulse), 4.0)
 	var courtyard := PackedVector2Array([center + Vector2(0, -79), center + Vector2(79, 0), center + Vector2(0, 79), center + Vector2(-79, 0)])
-	draw_colored_polygon(courtyard, Color("#5b554a"))
+	var courtyard_uv := PackedVector2Array([Vector2(0.5, 0.0), Vector2(1.0, 0.5), Vector2(0.5, 1.0), Vector2(0.0, 0.5)])
+	draw_polygon(courtyard, PackedColorArray([Color(0.58, 0.55, 0.48, 0.92)]), courtyard_uv, STONE_TEXTURE)
 	draw_polyline(PackedVector2Array([courtyard[0], courtyard[1], courtyard[2], courtyard[3], courtyard[0]]), Color("#b2a58d"), 7.0, true)
 	for corner in [Vector2(-55, -55), Vector2(55, -55), Vector2(55, 55), Vector2(-55, 55)]:
 		draw_circle(center + corner, 18.0, Color("#3a3832"))
 		draw_circle(center + corner, 14.0, Color("#887e6b"))
 	var throne := center + Vector2(0, 9)
+	draw_texture_rect(WOOD_TEXTURE, Rect2(throne - Vector2(24, 28), Vector2(48, 56)), true, Color(0.52, 0.34, 0.22, 0.82))
 	draw_rect(Rect2(throne - Vector2(19, 23), Vector2(38, 46)), Color("#4c2c2b"), true)
 	draw_rect(Rect2(throne - Vector2(14, 18), Vector2(28, 36)), Color("#9f3f3f"), true)
 	draw_circle(center + Vector2(0, -10), 12.0, Color("#d9bd8d"))

@@ -21,7 +21,7 @@ O jogador combina duas formas de defesa:
 
 ## Mapa
 
-- Visao 2D totalmente de cima.
+- Base 2D vista de cima com modelos 3D ortograficos sobrepostos sem alterar colisao, rotas ou selecao.
 - Quatro pontos internos cobrem mais de uma estrada.
 - Tres pontos especificos por estrada.
 - Total planejado: 16 pontos de construcao.
@@ -162,7 +162,7 @@ Quando um inimigo entra na zona critica do rei, a velocidade retorna automaticam
 
 ## Direcao visual
 
-- Medieval fantastico ilustrado em 2D e visto de cima.
+- Medieval fantastico hibrido: tabuleiro e indicadores em 2D, com personagens, torres e aderecos 3D texturizados vistos por camera ortografica.
 - Animacoes curtas em quatro direcoes para herois e inimigos.
 - Torres quase estaticas, com projeteis e efeitos carregando a leitura do ataque.
 - Interface de pergaminho, pedra escura, ouro envelhecido e vermelho real.
@@ -172,9 +172,9 @@ Quando um inimigo entra na zona critica do rei, a velocidade retorna automaticam
 - Trilha medieval discreta e continua entre menu e partida.
 - Efeitos distintos para interface, economia, ondas, torres, classes, perigo e resultados.
 - Disparos usam limites de repeticao para manter a leitura em `2x` e `4x`.
-- A implementacao atual gera audio procedural em tempo de execucao, sem arquivos externos ou material protegido.
+- A implementacao atual usa somente os arquivos de audio ja aprovados e usados no Laboratorio Arcano, com musica adaptativa de exploracao/combate, ambiente, impactos, interface e vinhetas.
 - `M` silencia musica e efeitos, com a preferencia armazenada no save local.
 
 ## Estado atual
 
-Os sistemas descritos acima estao implementados em uma campanha completa de 20 ondas, incluindo tres classes, oito torres de cinco niveis, cinco faccoes, draft de quatro cartas, economia expandida, checkpoints, ameacas, modo infinito e audio procedural. Arte final, gravacoes sonoras definitivas, tutorial e balanceamento extensivo continuam reservados para acabamento.
+Os sistemas descritos acima estao implementados em uma campanha completa de 20 ondas, incluindo tres classes, oito torres de cinco niveis, cinco faccoes, draft de quatro cartas, economia expandida, checkpoints, ameacas, modo infinito e integracao audiovisual do acervo aprovado. Tutorial, refinamento da composicao 3D e balanceamento extensivo continuam reservados para acabamento.
